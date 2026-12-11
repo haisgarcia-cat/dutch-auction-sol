@@ -89,6 +89,7 @@ contract DutchAuction {
         if (startTime_ == 0 || duration_ == 0) revert InvalidConfiguration();
 
         uint256 endTime_ = uint256(startTime_) + uint256(duration_);
+        if (endTime_ > type(uint64).max) revert InvalidConfiguration();
 
         seller = seller_;
         item = item_;
