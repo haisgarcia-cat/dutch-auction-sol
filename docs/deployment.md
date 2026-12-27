@@ -7,5 +7,6 @@
 5. The contract holds proceeds until the seller calls `withdraw()` or `withdrawTo(address)`.
 6. `buy()` accepts exactly `price()`; a stale quote reverts with `IncorrectPayment`.
 7. Purchases are valid from `startTime` through `endTime` inclusive.
-8. After `endTime`, `price()` remains at `reservePrice` but `buy()` is closed.
-9. Run `python3 scripts/check_contract.py` before broadcasting a deployment.
+8. At the exact `endTime` block a purchase is still valid; the next block is closed.
+9. After `endTime`, `price()` remains at `reservePrice` but `buy()` is closed.
+10. Run `python3 scripts/check_contract.py` before broadcasting a deployment.
